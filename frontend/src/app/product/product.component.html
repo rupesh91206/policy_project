@@ -1,0 +1,24 @@
+<div class="product-form-container">
+  <h2>Product Info</h2>
+  <form (ngSubmit)="onSubmit()" #productForm="ngForm">
+    <div class="form-group">
+      <label for="amount">Amount:</label>
+      <input type="number" id="amount" name="amount" [(ngModel)]="amount" required />
+    </div>
+    <div class="form-group">
+      <label for="tenure">Tenure:</label>
+      <select id="tenure" name="tenure" [(ngModel)]="tenure" required>
+        <option value="" disabled selected>Select tenure</option>
+        <option *ngFor="let t of tenures" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="productType">Product Type:</label>
+      <select id="productType" name="productType" [(ngModel)]="productType" required>
+        <option value="" disabled selected>Select type</option>
+        <option *ngFor="let type of productTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+    <button type="submit" [disabled]="!productForm.form.valid">Submit</button>
+  </form>
+</div>

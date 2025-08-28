@@ -1,0 +1,1 @@
+INSERT INTO users (username, password) VALUES ('rupesh', '1234');
